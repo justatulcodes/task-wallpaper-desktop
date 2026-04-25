@@ -114,7 +114,7 @@ function WallpaperPreview({ text, bg, fg, fontFamily, fontSize, align, lineHeigh
             textAlign: align,
             lineHeight: lineHeight,
             fontWeight: weight,
-            justifyContent: align === 'center' ? 'center' : (align === 'right' ? 'flex-end' : 'flex-start'),
+            alignItems: align === 'center' ? 'center' : (align === 'right' ? 'flex-end' : 'flex-start'),
           }}
         >
           <div className="wp-text-inner">
@@ -275,7 +275,10 @@ function App() {
     try {
       const el = document.querySelector('.wp-preview-canvas');
       if (!el) throw new Error("Preview canvas not found");
-      const canvas = await html2canvas(el, { scale: 4 });
+      const canvas = await html2canvas(el, { 
+        scale: 4,
+        ignoreElements: (node) => node.classList && (node.classList.contains('wp-menubar') || node.classList.contains('wp-dock'))
+      });
       const base64Image = canvas.toDataURL('image/png').replace(/^data:image\/png;base64,/, '');
       await invoke('set_wallpaper', { base64Image });
       
