@@ -6,16 +6,18 @@ fn set_wallpaper(base64_image: String) -> Result<(), String> {
     let decoded = BASE64_STANDARD.decode(base64_image.as_bytes())
         .map_err(|e| e.to_string())?;
 
-    let mut temp_file = tempfile::Builder::new()
-        .suffix(".png")
-        .tempfile()
-        .map_err(|e| e.to_string())?;
+    // Use dirs crate to get the user's Pictures directory, or fallback to Home dir
+    let mut save_path = dirs::picture_dir().unwrap_or_else(|| dirs::home_dir().unwrap());
+    save_path.push("task_wallpaper.png");
 
-    temp_file.write_all(&decoded).map_err(|e| e.to_string())?;
+    let mut file = std::fs::File::create(&save_path).map_err(|e| e.to_string())?;
+    file.write_all(&decoded).map_err(|e| e.to_string())?;
 
-    let (_, path_buf) = temp_file.keep().map_err(|e| e.to_string())?;
-    let path_str = path_buf.to_str().ok_or("Failed to get path string")?;
+    let path_str = save_path.to_str().ok_or("Failed to get path string")?;
 
+    println!("Setting wallpaper to: {}", path_str);
+
+    // Call wallpaper crate to set it
     wallpaper::set_from_path(path_str).map_err(|e| e.to_string())?;
 
     Ok(())
