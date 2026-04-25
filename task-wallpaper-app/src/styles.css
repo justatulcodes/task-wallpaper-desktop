@@ -439,6 +439,7 @@ kbd {
   flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   padding: 36px 44px 60px;
   position: relative;
   z-index: 1;
@@ -447,7 +448,6 @@ kbd {
 }
 .wp-text-inner {
   max-width: 70%;
-  width: 100%;
 }
 .wp-line {
   display: flex;
