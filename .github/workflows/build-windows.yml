@@ -3,6 +3,9 @@ name: Build Windows Installer
 on:
   workflow_dispatch: # Manual trigger from GitHub Actions tab
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   build:
     runs-on: windows-latest
@@ -21,7 +24,7 @@ jobs:
 
       - name: Install frontend dependencies
         working-directory: task-wallpaper-app
-        run: npm ci
+        run: npm install
 
       - name: Build Tauri app
         working-directory: task-wallpaper-app
